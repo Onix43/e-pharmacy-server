@@ -22,6 +22,10 @@ app.use(logger);
 // Routes
 app.use("/api/user", authRouter);
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ message: "OK" });
+});
+
 app.use(notFoundHandler);
 app.use(errorHandler);
 
