@@ -7,6 +7,7 @@ import { connectMongoDB } from "./db/connectMongo.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFoundHandler } from "./middleware/notFoundHandler.js";
 import authRouter from "./routes/authRoutes.js";
+import infoRouter from "./routes/infoRoutes.js";
 
 const PORT = process.env.PORT ?? 3000;
 
@@ -21,6 +22,7 @@ app.use(logger);
 
 // Routes
 app.use("/api/user", authRouter);
+app.use("/api", infoRouter);
 
 app.get("/health", (req, res) => {
   res.status(200).json({ message: "OK" });
