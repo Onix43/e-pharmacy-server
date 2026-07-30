@@ -51,4 +51,4 @@ customerSchema.methods.toJSON = function () {
   return obj;
 };
 
-export const Customer = model("customers", customerSchema);
+export const Customer = model("Customer", customerSchema);

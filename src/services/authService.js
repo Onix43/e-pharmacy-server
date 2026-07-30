@@ -8,7 +8,7 @@ export const loginService = async (payload) => {
   const user = await Customer.findOne({
     email: payload.email,
   });
-  if (!user) createHttpError(401, "Invalid email or password");
+  if (!user) throw createHttpError(401, "Invalid email or password");
   const isEqualPassword = await bcrypt.compare(payload.password, user.password);
   if (!isEqualPassword) throw createHttpError(401, "Invalid email or password");
 
